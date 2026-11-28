@@ -2,7 +2,7 @@
 
 ![Build](https://github.com/luangrezende/interview-algorithms/workflows/CI/badge.svg)
 ![.NET](https://img.shields.io/badge/.NET-6.0+-512BD4?logo=dotnet)
-![C#](https://img.shields.io/badge/C%23-11+-239120?logo=csharp)
+![C#](https://img.shields.io/badge/C%23-10-239120?logo=csharp)
 ![License](https://img.shields.io/badge/License-MIT-blue)
 
 A curated collection of **algorithms and data structures implemented in C#**, designed for **technical interview preparation, reasoning practice, and algorithmic fundamentals**.
@@ -25,7 +25,7 @@ All implementations favor **readability and reasoning** over micro-optimizations
 
 ## Key Characteristics
 
-- Modern C# (.NET 6+)
+- C# 10 on .NET 6 (the project targets `net6.0`)
 - Deterministic, easy-to-follow implementations
 - Isolated algorithm categories
 - Cross-platform execution
@@ -35,18 +35,24 @@ All implementations favor **readability and reasoning** over micro-optimizations
 
 ## Project Structure
 
+The repository root holds the README, license and CI config. The solution and the single console project live in the nested `interview-algorithms/` folder:
+
 ```
-interview-algorithms/
-├── Program.cs                 # Interactive entry point
-├── sorting/                   # Sorting algorithms
-├── searching/                 # Search algorithms
-├── dynamicProgramming/        # DP problems
-├── graphs/                    # Graph traversal and shortest paths
-├── trees/                     # Tree structures and traversals
-├── strings/                   # String algorithms
-├── greedy/                    # Greedy strategies
-├── leetCode/                  # Interview-style problems
-└── types/                     # Custom data structures
+interview-algorithms/                  # repository root
+└── interview-algorithms/              # solution and console project
+    ├── interview-algorithms.sln
+    ├── interview-algorithms.csproj    # net6.0
+    ├── Program.cs                     # Interactive console menu
+    ├── sorting/                       # Sorting algorithms (+ core/Builders.cs array generators)
+    ├── searching/                     # Search algorithms
+    ├── dynamicProgramming/            # DP problems
+    ├── graphs/                        # Graph traversal and shortest paths
+    ├── trees/                         # Tree structures and traversals
+    ├── strings/                       # String algorithms
+    ├── greedy/                        # Greedy strategies
+    ├── backtracking/                  # N-Queens and Sudoku
+    ├── leetCode/                      # Interview-style problems
+    └── types/                         # Custom data structures
 ```
 
 Each folder contains **self-contained implementations** focused on a single concept.
@@ -89,11 +95,15 @@ Each folder contains **self-contained implementations** focused on a single conc
 - Fractional knapsack
 - Huffman coding
 
+### Backtracking
+- N-Queens
+- Sudoku solver
+
 ### Interview Problems
 - Two Sum
 - Median of sorted arrays
 - Longest substring without repetition
-- String comparison problems
+- Determine if string halves are alike (implemented in `leetCode/`, not wired into the console menu)
 
 ---
 
@@ -108,12 +118,13 @@ Each folder contains **self-contained implementations** focused on a single conc
 ```bash
 git clone https://github.com/luangrezende/interview-algorithms.git
 cd interview-algorithms
-dotnet restore
-dotnet build
-dotnet run
+dotnet build interview-algorithms/interview-algorithms.sln
+dotnet run --project interview-algorithms
 ```
 
-The console menu allows selecting and running individual algorithms.
+The solution and project live in the nested `interview-algorithms/` folder, so `dotnet build` and `dotnet run` from the repository root need the explicit paths above (or run them from inside that folder).
+
+The console menu lists categories (sorting, searching, dynamic programming, graphs, trees, strings, greedy, backtracking, LeetCode). Choosing a category runs every demo in it in sequence; individual algorithms cannot be picked from the menu.
 
 ---
 
@@ -144,7 +155,7 @@ It is intended as:
 
 ## Roadmap
 
-- Expand unit test coverage
+- Add unit tests (the repository currently has none)
 - Add complexity annotations per algorithm
 - Introduce additional graph algorithms
 - Improve benchmark isolation
