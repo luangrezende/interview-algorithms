@@ -1,8 +1,8 @@
 # Interview Algorithms (C#)
 
 ![Build](https://github.com/luangrezende/interview-algorithms/workflows/CI/badge.svg)
-![.NET](https://img.shields.io/badge/.NET-6.0+-512BD4?logo=dotnet)
-![C#](https://img.shields.io/badge/C%23-10-239120?logo=csharp)
+![.NET](https://img.shields.io/badge/.NET-10.0-512BD4?logo=dotnet)
+![C#](https://img.shields.io/badge/C%23-14-239120?logo=csharp)
 ![License](https://img.shields.io/badge/License-MIT-blue)
 
 A curated collection of **algorithms and data structures implemented in C#**, designed for **technical interview preparation, reasoning practice, and algorithmic fundamentals**.
@@ -25,7 +25,7 @@ All implementations favor **readability and reasoning** over micro-optimizations
 
 ## Key Characteristics
 
-- C# 10 on .NET 6 (the project targets `net6.0`)
+- C# 14 on .NET 10 (the project targets `net10.0`)
 - Deterministic, easy-to-follow implementations
 - Isolated algorithm categories
 - Cross-platform execution
@@ -41,7 +41,7 @@ The repository root holds the README, license and CI config. The solution and th
 interview-algorithms/                  # repository root
 └── interview-algorithms/              # solution and console project
     ├── interview-algorithms.sln
-    ├── interview-algorithms.csproj    # net6.0
+    ├── interview-algorithms.csproj    # net10.0
     ├── Program.cs                     # Interactive console menu
     ├── sorting/                       # Sorting algorithms (+ core/Builders.cs array generators)
     ├── searching/                     # Search algorithms
@@ -110,7 +110,7 @@ Each folder contains **self-contained implementations** focused on a single conc
 ## Getting Started
 
 ### Requirements
-- .NET 6 SDK or newer
+- .NET 10 SDK or newer
 - Any C# compatible IDE
 
 ### Setup
