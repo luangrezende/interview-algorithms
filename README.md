@@ -1,167 +1,99 @@
-# Interview Algorithms (C#)
+# Interview Algorithms
 
-![Build](https://github.com/luangrezende/interview-algorithms/workflows/CI/badge.svg)
-![.NET](https://img.shields.io/badge/.NET-10.0-512BD4?logo=dotnet)
-![C#](https://img.shields.io/badge/C%23-14-239120?logo=csharp)
-![License](https://img.shields.io/badge/License-MIT-blue)
+[![CI](https://github.com/luangrezende/interview-algorithms/actions/workflows/ci.yml/badge.svg)](https://github.com/luangrezende/interview-algorithms/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-A curated collection of **algorithms and data structures implemented in C#**, designed for **technical interview preparation, reasoning practice, and algorithmic fundamentals**.
+Algorithm and data-structure implementations in C# for technical interview practice, with an interactive console menu that runs each category and prints execution times.
 
-This repository prioritizes **clarity, correctness, and explicit trade-offs** over competitive programming shortcuts or framework-heavy abstractions.
+A real run of three demos (`Stopwatch` timings from one machine, so your numbers will differ):
 
----
+```console
+1. Fibonacci Series
+Recursive Fibonacci(45): 1134903170
+Recursive Time: 5398.7343 ms
+DP Fibonacci(45): 1134903170
+DP Time: 0.217 ms
+Optimized Fibonacci(45): 1134903170
+Optimized Time: 0.0597 ms
 
-## Overview
+2. Knapsack Problem
+Maximum value in knapsack: 220
+Execution Time: 0.4454 ms
 
-The project provides:
-- Clean implementations of common interview algorithms
-- Explicit time and space complexity considerations
-- Simple benchmarking to observe real execution behavior
-- An interactive console entry point for exploration
-
-All implementations favor **readability and reasoning** over micro-optimizations.
-
----
-
-## Key Characteristics
-
-- C# 14 on .NET 10 (the project targets `net10.0`)
-- Deterministic, easy-to-follow implementations
-- Isolated algorithm categories
-- Cross-platform execution
-- CI-validated builds
-
----
-
-## Project Structure
-
-The repository root holds the README, license and CI config. The solution and the single console project live in the nested `interview-algorithms/` folder:
-
-```
-interview-algorithms/                  # repository root
-└── interview-algorithms/              # solution and console project
-    ├── interview-algorithms.sln
-    ├── interview-algorithms.csproj    # net10.0
-    ├── Program.cs                     # Interactive console menu
-    ├── sorting/                       # Sorting algorithms (+ core/Builders.cs array generators)
-    ├── searching/                     # Search algorithms
-    ├── dynamicProgramming/            # DP problems
-    ├── graphs/                        # Graph traversal and shortest paths
-    ├── trees/                         # Tree structures and traversals
-    ├── strings/                       # String algorithms
-    ├── greedy/                        # Greedy strategies
-    ├── backtracking/                  # N-Queens and Sudoku
-    ├── leetCode/                      # Interview-style problems
-    └── types/                         # Custom data structures
+3. Binary Search
+Target 4951 found at index: 4999
+Execution Time: 0.0807 milliseconds
 ```
 
-Each folder contains **self-contained implementations** focused on a single concept.
+## What it does
 
----
+- Implements nine categories of algorithms, each in its own folder (table below).
+- Runs every demo in a chosen category from a console menu; individual algorithms cannot be picked.
+- Times most demos with `Stopwatch`, which shows relative differences, not rigorous benchmarks.
+- Notes time complexity in code comments only for the Fibonacci variants and the naive and KMP string matchers.
 
-## Included Algorithms
+| Category | Algorithms |
+|---|---|
+| Sorting | Bubble, Selection, Insertion, Merge, Quick, Heap |
+| Searching | Linear, Binary |
+| Dynamic programming | Fibonacci (recursive, DP, space-optimized), knapsack (DP, optimized) |
+| Graphs | DFS, BFS, Dijkstra |
+| Trees | Binary search tree |
+| Strings | Naive matching, KMP, Rabin-Karp |
+| Greedy | Activity selection, fractional knapsack, Huffman coding |
+| Backtracking | N-Queens, Sudoku solver |
+| LeetCode-style | Two Sum, median of two sorted arrays, longest substring without repeating characters, determine if string halves are alike |
 
-### Sorting
-- Bubble Sort
-- Selection Sort
-- Insertion Sort
-- Merge Sort
-- Quick Sort
-- Heap Sort
+"Determine if string halves are alike" is in `leetCode/` but is not wired into the menu.
 
-### Searching
-- Linear Search
-- Binary Search
+## Quick start
 
-### Dynamic Programming
-- Fibonacci (memoization / tabulation)
-- Knapsack variants
-
-### Graphs
-- DFS / BFS
-- Dijkstra (shortest path)
-
-### Trees
-- Binary Search Tree
-- Traversal algorithms
-
-### Strings
-- Naive matching
-- KMP
-- Rabin–Karp
-
-### Greedy
-- Activity selection
-- Fractional knapsack
-- Huffman coding
-
-### Backtracking
-- N-Queens
-- Sudoku solver
-
-### Interview Problems
-- Two Sum
-- Median of sorted arrays
-- Longest substring without repetition
-- Determine if string halves are alike (implemented in `leetCode/`, not wired into the console menu)
-
----
-
-## Getting Started
-
-### Requirements
-- .NET 10 SDK or newer
-- Any C# compatible IDE
-
-### Setup
+Requires the .NET 10 SDK.
 
 ```bash
 git clone https://github.com/luangrezende/interview-algorithms.git
-cd interview-algorithms
-dotnet build interview-algorithms/interview-algorithms.sln
-dotnet run --project interview-algorithms
+cd interview-algorithms/interview-algorithms
+dotnet run
 ```
 
-The solution and project live in the nested `interview-algorithms/` folder, so `dotnet build` and `dotnet run` from the repository root need the explicit paths above (or run them from inside that folder).
+Enter 1 to 9 to run a category, or `q` to quit. The menu needs an interactive terminal: it calls `Console.Clear` and `Console.ReadKey`, which fail when input is redirected.
 
-The console menu lists categories (sorting, searching, dynamic programming, graphs, trees, strings, greedy, backtracking, LeetCode). Choosing a category runs every demo in it in sequence; individual algorithms cannot be picked from the menu.
+## Project structure
 
----
+The solution and the single console project (`net10.0`) are in the nested `interview-algorithms/` folder.
 
-## Benchmarking
+```text
+interview-algorithms/
+├── interview-algorithms.sln
+├── interview-algorithms.csproj
+├── Program.cs            # console menu
+├── sorting/              # includes core/Builders.cs (array generators)
+├── searching/
+├── dynamicProgramming/
+├── graphs/
+├── trees/
+├── strings/
+├── greedy/
+├── backtracking/
+├── leetCode/
+└── types/                # custom array type
+```
 
-Basic execution timing is included to illustrate:
-- Relative performance differences
-- Impact of input size
-- Algorithmic trade-offs
+## What it does not do
 
-This is intended for **learning**, not for precise performance measurement.
+- It has no unit tests. The CI workflow runs `dotnet test`, but there is no test project, so that step has nothing to run.
+- It is not a benchmark suite: each demo is timed once with `Stopwatch`.
 
----
+## Development
 
-## Scope and Intent
+From the repository root:
 
-This repository is not intended as:
-- A competitive programming toolkit
-- A production-grade algorithms library
-- A heavily optimized benchmark suite
+```bash
+dotnet build interview-algorithms/interview-algorithms.sln
+```
 
-It is intended as:
-- A structured interview preparation reference
-- A reasoning and implementation practice space
-- A clean baseline for algorithm discussions
-
----
-
-## Roadmap
-
-- Add unit tests (the repository currently has none)
-- Add complexity annotations per algorithm
-- Introduce additional graph algorithms
-- Improve benchmark isolation
-
----
+CI (`.github/workflows/ci.yml`) restores, builds in Release and runs `dotnet test` on .NET 10 for pushes and pull requests to `main`.
 
 ## License
 
-MIT License.
+MIT. See [LICENSE](LICENSE).
